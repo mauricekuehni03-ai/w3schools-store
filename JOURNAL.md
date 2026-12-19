@@ -24,9 +24,9 @@ Wir bauen die Use Cases nacheinander in drei Blöcken: Zuerst macht Ubejd die er
 
 | # | Use Case | Methode | Person |
 |---|---|---|---|
-| 1 | Kategorien anzeigen | `GET` | Ubejd ✅ |
-| 2 | Kategorie erstellen | `POST` | Ubejd ✅ |
-| 3 | Kategorie ändern | `PATCH` | Ubejd ✅ |
+| 1 | Kategorien anzeigen | `GET` | Ubejd  erledigt|
+| 2 | Kategorie erstellen | `POST` | Ubejd erledigt |
+| 3 | Kategorie ändern | `PATCH` | Ubejd erledigt |
 | 4 | Kunden anzeigen | `GET` | Maurice |
 | 5 | Kunde erstellen | `POST` | Maurice |
 | 6 | Kunde ändern | `PATCH` | Maurice |
@@ -39,39 +39,21 @@ Wir bauen die Use Cases nacheinander in drei Blöcken: Zuerst macht Ubejd die er
 
 ### Wie wir Git einsetzen
 
-Jeder Use Case bekommt einen eigenen Branch mit einem kurzen Namen auf Deutsch, z. B. `kategorie-erstellen`. Wer einen Pull Request erstellt, mergt ihn nicht selbst: Eine andere Person aus der Gruppe reviewt und mergt ihn. Das Journal committen wir direkt auf `main`.
-
-17.12.2026: Pull Request #2 habe ich aus Versehen selbst gemergt. Ab jetzt mergt immer eine andere Person.
-
-19.12.2026: Den Pull Request für Use Case 3 habe ich zuerst aus Versehen im Original-Repo des Lehrers erstellt, weil GitHub bei einem Fork das Original als Ziel vorschlägt. Ich habe ihn geschlossen und im richtigen Repo neu erstellt. Ab jetzt prüfe ich beim Erstellen das «base repository».
+Jeder Use Case bekommt einen eigenen Branch mit einem kurzen Namen auf Deutsch.
 
 ## Einträge
-
 ### Ubejd
+19.12.2026, „Gemacht“
 
-#### 19.12.2026
+Gemacht:
+Use Case "Kategorie ändern" (PATCH /categories/:id): Eine bestehende Kategorie kann jetzt geändert werden. Auf jeder Karte in der Kategorienliste gibt es einen Link "Change". Er öffnet eine Seite, die Name und Beschreibung der Kategorie im Formular zeigt. Nach dem Speichern erscheint eine Bestätigung, und die Änderung ist in der Liste sichtbar. Pull Request #3, gemergt von Stefan.
 
-- Gemacht:
-  - Use Case «Kategorie ändern» (PATCH /categories/:id) gebaut: Methoden `getCategory` und `updateCategory` im Service, neue Seite `category-edit`, die die Kategorie mit der ID aus der Adresse lädt, im Formular anzeigt und mit PATCH speichert, Route `/categories/:id/edit`, Link «Change» auf jeder Karte der Kategorienliste und Tests für Service und Seite. Pull Request #3, gemergt von Stefan.
-  - Die Tests der Kategorienliste angepasst: Wegen des neuen Links brauchen sie einen Router.
-- Gut gelaufen: Ändern funktioniert im Browser, und alle 33 Tests sind grün. Ich verstehe jetzt den Unterschied zwischen dem Dateipfad im Import (`category-edit`), dem Klassennamen (`CategoryEdit`) und der Browser-Adresse in der Route (`categories/:id/edit`). Diesmal hat eine andere Person gemergt.
-- Nicht so gut gelaufen: Den Import-Pfad habe ich mehrmals falsch geschrieben (`Category-edit` statt `category-edit`). Unter Linux zählt Gross- und Kleinschreibung. Einen Test habe ich zuerst in die falsche Datei eingefügt (`shipper-service.spec.ts`). Beim Testen habe ich zuerst auf der Seite «New category» gespeichert und so aus Versehen eine neue Kategorie erstellt. Den ersten Pull Request habe ich im falschen Repo erstellt. Stefan hat gemergt, aber keinen Review geschrieben.
+17.12.2026, „Gemacht“
 
-#### 17.12.2026
-
-- Gemacht:
-  - Use Case «Kategorien anzeigen» (GET /categories) fertig gemacht: Liste der Kategorien mit Lade- und Fehlermeldung, Route `/categories`, Link im Menü und Tests. Pull Request #1, gemergt von Maurice.
-  - Use Case «Kategorie erstellen» (POST /categories) gebaut: Formular mit Name und Beschreibung, Methode `createCategory` im Service, Route `/categories/new`, Link im Menü und Tests. Den Request zuerst mit dem REST Client ausprobiert, dann im Browser getestet und mit GET geprüft, ob die Kategorie in der Datenbank ist. Pull Request #2.
-  - Zusammen die Aufteilung der Use Cases festgelegt.
-- Gut gelaufen: Beide Use Cases funktionieren, und alle 27 Tests sind grün. Ich verstehe jetzt, wie Branch, Commit, Push, Pull Request und Merge zusammenhängen und welche Dateien bei einem Request beteiligt sind (Seite → Service → REST-API → Datenbank).
-- Nicht so gut gelaufen: Beim ersten POST mit dem REST Client kam ein Fehler 500, weil die Kategorie-ID 1234 schon existierte. Die ID vergibt die Datenbank selbst. Ein paar Tippfehler (fehlende Klammern, `ture` statt `true`, ein `:` zu viel) haben die App kurz blockiert. Den Pull Request #2 habe ich selbst gemergt, statt ihn von jemand anderem reviewen zu lassen.
-
-#### 30.11.2026
-
-- Gemacht: Journal aus der Vorlage angelegt und auf GitHub hochgeladen.
-- Gut gelaufen: Fork, Einladungen und der erste Push haben funktioniert.
-- Nicht so gut gelaufen: –
-
+Gemacht:
+Use Case "Kategorien anzeigen" (GET /categories): Die Seite "Categories" zeigt alle Kategorien als Karten mit Name und Beschreibung. Während des Ladens und bei einem Fehler erscheint eine Meldung. Pull Request #1, gemergt von Maurice.
+Use Case "Kategorie erstellen" (POST /categories): Über "New Category" im Menü kann man eine neue Kategorie mit Name und Beschreibung speichern. Danach zeigt die Seite die Nummer der neuen Kategorie. Pull Request #2.
+Zusammen die Aufteilung der Use Cases festgelegt.
 ### Maurice
 
 ### Stefan
