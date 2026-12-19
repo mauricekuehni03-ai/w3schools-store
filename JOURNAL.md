@@ -26,7 +26,7 @@ Wir bauen die Use Cases nacheinander in drei Blöcken: Zuerst macht Ubejd die er
 |---|---|---|---|
 | 1 | Kategorien anzeigen | `GET` | Ubejd ✅ |
 | 2 | Kategorie erstellen | `POST` | Ubejd ✅ |
-| 3 | Kategorie ändern | `PATCH` | Ubejd |
+| 3 | Kategorie ändern | `PATCH` | Ubejd ✅ |
 | 4 | Kunden anzeigen | `GET` | Maurice |
 | 5 | Kunde erstellen | `POST` | Maurice |
 | 6 | Kunde ändern | `PATCH` | Maurice |
@@ -43,9 +43,19 @@ Jeder Use Case bekommt einen eigenen Branch mit einem kurzen Namen auf Deutsch, 
 
 17.12.2026: Pull Request #2 habe ich aus Versehen selbst gemergt. Ab jetzt mergt immer eine andere Person.
 
+19.12.2026: Den Pull Request für Use Case 3 habe ich zuerst aus Versehen im Original-Repo des Lehrers erstellt, weil GitHub bei einem Fork das Original als Ziel vorschlägt. Ich habe ihn geschlossen und im richtigen Repo neu erstellt. Ab jetzt prüfe ich beim Erstellen das «base repository».
+
 ## Einträge
 
 ### Ubejd
+
+#### 19.12.2026
+
+- Gemacht:
+  - Use Case «Kategorie ändern» (PATCH /categories/:id) gebaut: Methoden `getCategory` und `updateCategory` im Service, neue Seite `category-edit`, die die Kategorie mit der ID aus der Adresse lädt, im Formular anzeigt und mit PATCH speichert, Route `/categories/:id/edit`, Link «Change» auf jeder Karte der Kategorienliste und Tests für Service und Seite. Pull Request #3, gemergt von Stefan.
+  - Die Tests der Kategorienliste angepasst: Wegen des neuen Links brauchen sie einen Router.
+- Gut gelaufen: Ändern funktioniert im Browser, und alle 33 Tests sind grün. Ich verstehe jetzt den Unterschied zwischen dem Dateipfad im Import (`category-edit`), dem Klassennamen (`CategoryEdit`) und der Browser-Adresse in der Route (`categories/:id/edit`). Diesmal hat eine andere Person gemergt.
+- Nicht so gut gelaufen: Den Import-Pfad habe ich mehrmals falsch geschrieben (`Category-edit` statt `category-edit`). Unter Linux zählt Gross- und Kleinschreibung. Einen Test habe ich zuerst in die falsche Datei eingefügt (`shipper-service.spec.ts`). Beim Testen habe ich zuerst auf der Seite «New category» gespeichert und so aus Versehen eine neue Kategorie erstellt. Den ersten Pull Request habe ich im falschen Repo erstellt. Stefan hat gemergt, aber keinen Review geschrieben.
 
 #### 17.12.2026
 
