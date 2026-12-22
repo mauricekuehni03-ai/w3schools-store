@@ -12,7 +12,7 @@
 
 ### Stefan
 
-
+Ich will verstehen, wie das Frontend mit Angular über die REST-API Daten aus der Datenbank anzeigt, speichert und ändert, und dies an meinen Use Cases erklären können. Ausserdem will ich sicher mit Git arbeiten: Branches, Commits und Pull Requests.
 
 ## Konzept
 
