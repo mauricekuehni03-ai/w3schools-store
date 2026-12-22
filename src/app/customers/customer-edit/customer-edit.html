@@ -1,0 +1,140 @@
+<header class="page-header">
+  <h1>Change customer</h1>
+  <p class="lead">Customer no. {{ id }}</p>
+</header>
+
+@if (notFound()) {
+  <div class="message message-error" role="alert">
+    <h2>The customer does not exist</h2>
+    <p>There is no customer with this number. Go back to the customers and choose one.</p>
+  </div>
+}
+
+@if (loadFailed()) {
+  <div class="message message-error" role="alert">
+    <h2>The customer could not be loaded</h2>
+    <p>
+      The store cannot reach the REST API. Check that it is running: open a terminal in
+      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then reload the page.
+    </p>
+  </div>
+}
+
+@if (loaded()) {
+  <form class="form" [formRoot]="customerForm">
+    <div class="form-field">
+      <label for="customer-name">Name</label>
+      <input
+        id="customer-name"
+        [formField]="customerForm.CustomerName"
+        [attr.aria-invalid]="showsError(customerForm.CustomerName)"
+        aria-describedby="customer-name-error"
+      />
+      @if (showsError(customerForm.CustomerName)) {
+        <p class="field-error" id="customer-name-error">
+          {{ customerForm.CustomerName().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="customer-contact">Contact person</label>
+      <input
+        id="customer-contact"
+        [formField]="customerForm.ContactName"
+        [attr.aria-invalid]="showsError(customerForm.ContactName)"
+        aria-describedby="customer-contact-error"
+      />
+      @if (showsError(customerForm.ContactName)) {
+        <p class="field-error" id="customer-contact-error">
+          {{ customerForm.ContactName().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="customer-address">Address</label>
+      <input
+        id="customer-address"
+        [formField]="customerForm.Address"
+        [attr.aria-invalid]="showsError(customerForm.Address)"
+        aria-describedby="customer-address-error"
+      />
+      @if (showsError(customerForm.Address)) {
+        <p class="field-error" id="customer-address-error">
+          {{ customerForm.Address().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="customer-city">City</label>
+      <input
+        id="customer-city"
+        [formField]="customerForm.City"
+        [attr.aria-invalid]="showsError(customerForm.City)"
+        aria-describedby="customer-city-error"
+      />
+      @if (showsError(customerForm.City)) {
+        <p class="field-error" id="customer-city-error">
+          {{ customerForm.City().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="customer-postal-code">Postal code</label>
+      <input
+        id="customer-postal-code"
+        [formField]="customerForm.PostalCode"
+        [attr.aria-invalid]="showsError(customerForm.PostalCode)"
+        aria-describedby="customer-postal-code-error"
+      />
+      @if (showsError(customerForm.PostalCode)) {
+        <p class="field-error" id="customer-postal-code-error">
+          {{ customerForm.PostalCode().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="customer-country">Country</label>
+      <input
+        id="customer-country"
+        [formField]="customerForm.Country"
+        [attr.aria-invalid]="showsError(customerForm.Country)"
+        aria-describedby="customer-country-error"
+      />
+      @if (showsError(customerForm.Country)) {
+        <p class="field-error" id="customer-country-error">
+          {{ customerForm.Country().errors()[0].message }}
+        </p>
+      }
+    </div>
+
+    <button type="submit">Save changes</button>
+  </form>
+}
+
+@if (saved()) {
+  <p class="message message-success" role="status">The changes were saved.</p>
+}
+
+@if (refusal()) {
+  <div class="message message-error" role="alert">
+    <h2>The changes could not be saved</h2>
+    <p>The REST API refused them: {{ refusal() }}</p>
+  </div>
+}
+
+@if (saveFailed()) {
+  <div class="message message-error" role="alert">
+    <h2>The changes could not be saved</h2>
+    <p>
+      The store cannot reach the REST API. Check that it is running: open a terminal in
+      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then save again.
+    </p>
+  </div>
+}
+
+<p><a routerLink="/customers">Back to customers</a></p>

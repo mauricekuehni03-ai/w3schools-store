@@ -61,4 +61,30 @@ describe('CustomerService', () => {
     expect(await newId).toBe(92);
     api.verify();
   });
+
+  it('loads one customer from GET /api/customers/:id', async () => {
+    const { service, api } = setUp();
+
+    const customer = firstValueFrom(service.getCustomer(1));
+    const request = api.expectOne('/api/customers/1');
+
+    expect(request.request.method).toBe('GET');
+    request.flush([alfreds]);
+
+    expect(await customer).toEqual(alfreds);
+    api.verify();
+  });
+
+  it('changes a customer with PATCH /api/customers/:id', async () => {
+    const { service, api } = setUp();
+
+    const changed = firstValueFrom(service.updateCustomer(1, feusi));
+    const request = api.expectOne('/api/customers/1');
+    request.flush({ affectedRows: 1 });
+
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual(feusi);
+    expect(await changed).toBe(1);
+    api.verify();
+  });
 });
