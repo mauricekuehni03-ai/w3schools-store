@@ -4,6 +4,8 @@ import { ShipperForm } from './shippers/shipper-form/shipper-form';
 import { CategoryList } from './categories/category-list/category-list';
 import { CategoryForm } from './categories/category-form/category-form';
 import { CategoryEdit } from './categories/category-edit/category-edit';
+import { CustomerList } from './customers/customer-list/customer-list';
+import { CustomerForm } from './customers/customer-form/customer-form';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
@@ -12,4 +14,6 @@ export const routes: Routes = [
   { path: 'shippers/new', component: ShipperForm, title: 'New shipper' },
   { path: 'categories/new', component: CategoryForm, title: 'New category' },
   { path: 'categories/:id/edit', component: CategoryEdit, title: 'Change category' },
+  { path: 'customers', component: CustomerList, title: 'Customers' },
+  { path: 'customers/new', component: CustomerForm, title: 'New customer' },
 ];
