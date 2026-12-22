@@ -7,6 +7,29 @@ that repository's REST API.
 The store is a complete, working starting point. Run it, read the code, then fork it and add
 your own features by following the product example.
 
+## Use cases
+
+### Customers (Stefan, taken over from Maurice)
+
+| # | Use case | Page | REST API |
+|---|---|---|---|
+| 4 | Show customers | `/customers` | `GET /customers` |
+| 5 | Create customer | `/customers/new` | `POST /customers` |
+| 6 | Change customer | `/customers/:id/edit` | `PATCH /customers/:id` |
+
+- **Show customers:** Click **Customers** in the menu. Every customer appears as a card with
+  name, contact person, postal code, city and country.
+- **Create customer:** Click **New customer**, fill in at least the name and press
+  **Save customer**. The page shows the number of the new customer.
+- **Change customer:** On the Customers page, click **Change** on a card. Change a field and
+  press **Save changes**. The page confirms the change.
+
+Accessibility: checked with the Firefox accessibility inspector ("All Issues") and with the
+keyboard only. No issues found on the three pages.
+
+Files: `src/app/customers/` (`customer-service.ts`, `customer-list/`, `customer-form/`,
+`customer-edit/`).
+
 ## Get it running
 
 You need the Feusi VM (Ubuntu 22.04 with Docker and VS Code). Run every command in a terminal.
