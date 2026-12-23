@@ -1,0 +1,29 @@
+<header class="page-header">
+  <h1>Customers</h1>
+</header>
+
+@if (customers.isLoading()) {
+  <p class="message" role="status">Loading customers…</p>
+} @else if (customers.error()) {
+  <div class="message message-error" role="alert">
+    <p>The customers could not be loaded.</p>
+    <button type="button" (click)="customers.reload()">Try again</button>
+  </div>
+} @else {
+  <ul class="card-grid">
+    @for (customer of customers.value(); track customer.CustomerID) {
+      <li class="card">
+        <h2>{{ customer.CustomerName }}</h2>
+        <p>{{ customer.ContactName }}</p>
+        <p>{{ customer.PostalCode }} {{ customer.City }}, {{ customer.Country }}</p>
+        <a
+          [routerLink]="['/customers', customer.CustomerID, 'edit']"
+          [attr.aria-label]="'Change ' + customer.CustomerName"
+          >Change</a
+        >
+      </li>
+    } @empty {
+      <li>No customers found.</li>
+    }
+  </ul>
+}
